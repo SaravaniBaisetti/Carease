@@ -9,21 +9,12 @@ const userSchema = new mongoose.Schema(
     },
     role: {
       type: String,
-      enum: ["elder", "caregiver"],
+      enum: ["elder", "family", "caregiver", "nurse", "admin"],
       required: true,
     },
-    name: {
-      type: String,
-    },
-    phone: {
-      type: String,
-    },
-    linkedElders: [
-      {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "User",
-      },
-    ],
+    name: String,
+    phone: String,
+    email: String,
   },
   { timestamps: true }
 );

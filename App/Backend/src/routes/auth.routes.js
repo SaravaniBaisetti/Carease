@@ -4,6 +4,9 @@ const router = express.Router();
 const { createUser } = require("../controllers/auth.controller");
 
 // Create user
-router.post("/users", createUser);
+const authMiddleware = require("../middleware/auth.middleware");
+
+router.post("/users", authMiddleware, createUser);
+
 
 module.exports = router;

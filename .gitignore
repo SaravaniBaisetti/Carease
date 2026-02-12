@@ -42,3 +42,6 @@ firebase-debug.log
 ############################
 .vscode/
 .idea/
+
+
+firebaseServiceKey.json

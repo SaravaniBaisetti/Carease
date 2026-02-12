@@ -3,28 +3,23 @@ const cors = require("cors");
 
 const app = express();
 
-
-
+// 🔥 Logger (fine)
 app.use((req, res, next) => {
   console.log("🔥 Incoming request:", req.method, req.url);
   next();
 });
 
+// ✅ Middleware — ORDER MATTERS
+app.use(cors());
+app.use(express.json()); // 👈 THIS must come BEFORE routes
+app.use(express.urlencoded({ extended: true })); // 👈 ADD THIS
 
-
-
-// Middleware
-app.use(cors()); // allows frontend to talk to backend
-app.use(express.json()); // parse JSON request bodies
-
-// Basic health check route
+// Health check
 app.get("/api/health", (req, res) => {
   res.json({ status: "Backend is running ✅" });
 });
 
-
-app.use("/api/users", require("./routes/user.routes"));
-
-
+// ✅ Routes
+app.use("/api", require("./routes/auth.routes"));
 
 module.exports = app;
